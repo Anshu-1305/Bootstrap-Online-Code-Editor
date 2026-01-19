@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap Online Code Editor</title>
+
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="manifest" href="/site.webmanifest">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="layout.css">
+
+
+</head>
+
+<body>
+
+    <div class="main-container">
+        <!-- Navbar Start  -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-gradient-primary shadow-sm">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold" href="/">
+                    <img src="/images/logo.png.png" alt="Bootstrap" width="30" height="24" class="me-2">
+                    Bootstrap Code Editor
+                </a>
+                <div class="d-flex align-items-center">
+                    <div class="form-check form-switch me-3">
+                        <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchBox">
+                        <label class="form-check-label text-white" for="flexSwitchBox">
+                            <i class="bi bi-sun-fill" id="theme-icon"></i>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <!-- Navbar End -->
+
+        <!-- Control Buttons -->
+        <section class="control-buttons bg-light">
+            <div class="container-fluid">
+                <div class="d-flex justify-content-center flex-wrap gap-2">
+                    <button class="btn btn-success btn-action" onclick="finalOutput()">
+                        <i class="bi bi-play-fill"></i> Run
+                    </button>
+                    <button class="btn btn-warning btn-action" onclick="clearAll()">
+                        <i class="bi bi-arrow-clockwise"></i> Clear All
+                    </button>
+                    <button class="btn btn-info btn-action" onclick="downloadCode()">
+                        <i class="bi bi-download"></i> Download
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Editor Section -->
+        <div class="editor-section">
+            <!-- HTML CSS JS Input area Start -->
+            <div class="code-section">
+                <div class="code-row">
+                    <div class="code-col">
+                        <div class="code-panel">
+                            <div class="panel-header">
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-filetype-html text-danger me-2"></i>
+                                    <span class="panel-title">HTML</span>
+                                </div>
+                                <div class="btn-group" role="group">
+                                    <button class="btn btn-sm btn-outline-secondary" onclick="copyCode('html-Input')" title="Copy">
+                                        <i class="bi bi-clipboard"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="clearCode('html-Input')" title="Clear">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <textarea class="form-control code-textarea" id="html-Input"
+                                placeholder="<!-- Write your HTML here -->" oninput="finalOutput()"></textarea>
+                        </div>
+                    </div>
+                    <div class="code-col">
+                        <div class="code-panel">
+                            <div class="panel-header">
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-filetype-css text-primary me-2"></i>
+                                    <span class="panel-title">CSS</span>
+                                </div>
+                                <div class="btn-group" role="group">
+                                    <button class="btn btn-sm btn-outline-secondary" onclick="copyCode('css-Input')" title="Copy">
+                                        <i class="bi bi-clipboard"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="clearCode('css-Input')" title="Clear">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <textarea class="form-control code-textarea" id="css-Input"
+                                placeholder="/* Write your CSS here */" oninput="finalOutput()"></textarea>
+                        </div>
+                    </div>
+                    <div class="code-col">
+                        <div class="code-panel">
+                            <div class="panel-header">
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-filetype-js text-warning me-2"></i>
+                                    <span class="panel-title">JavaScript</span>
+                                </div>
+                                <div class="btn-group" role="group">
+                                    <button class="btn btn-sm btn-outline-secondary" onclick="copyCode('js-Input')" title="Copy">
+                                        <i class="bi bi-clipboard"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="clearCode('js-Input')" title="Clear">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <textarea class="form-control code-textarea" id="js-Input"
+                                placeholder="// Write your JavaScript here" oninput="finalOutput()"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- HTML CSS JS Input area End -->
+
+            <!-- Output area Start -->
+            <div class="output-section">
+                <div class="output-panel">
+                    <div class="panel-header">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-display text-success me-2"></i>
+                            <span class="panel-title">Live Preview</span>
+                        </div>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="openInNewTab()" title="Open in New Tab">
+                            <i class="bi bi-box-arrow-up-right"></i>
+                        </button>
+                    </div>
+                    <div class="output-container">
+                        <iframe id="codeExecutionOutput" class="output-frame"></iframe>
+                    </div>
+                </div>
+            </div>
+            <!-- Output area Ends  -->
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+        <script src="script.js"></script>
+</body>
+
+</html>
